@@ -1,110 +1,122 @@
-'use client'
+'use client';
 
-import { motion } from 'framer-motion'
-import { ArrowDown, Calendar, MapPin, Phone, Mail, Linkedin } from 'lucide-react'
+import { motion } from 'framer-motion';
+import { Mail, MapPin, Phone, Download, ChevronDown } from 'lucide-react';
+import Image from 'next/image';
 
-export default function Hero() {
+const Hero = () => {
+  const handleDownloadCV = () => {
+    const link = document.createElement('a');
+    link.href = '/CV_Bakary SACKO_Stage analyste des risques budgétaires_.pdf';
+    link.download = 'CV_Bakary_Sacko.pdf';
+    link.click();
+  };
+
   return (
-    <section id="hero" className="min-h-screen flex items-center pt-16 bg-gradient-to-br from-primary-50 via-white to-secondary-50">
-      <div className="container mx-auto px-4 lg:px-8 py-12">
+    <section
+      id="hero"
+      className="min-h-screen flex items-center relative overflow-hidden bg-gradient-to-br from-blue-50 via-white to-blue-100"
+    >
+      <div className="container mx-auto px-4 py-16">
         <div className="grid lg:grid-cols-2 gap-12 items-center">
+
+          {/* Texte & boutons */}
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
+            initial={{ opacity: 0, x: -50 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.8 }}
           >
-            <div className="mb-2 text-primary-600 font-semibold">
-              Stage Analyste des risques budgétaires - Mars 2026
+            <div className="mb-2 text-blue-600 font-semibold">
+              Recherche d’alternance – Analyste des risques budgétaires | Septembre 2026
             </div>
-            <h1 className="text-5xl lg:text-6xl font-bold text-secondary-900 mb-4">
-              Bakary{' '}
-              <span className="text-primary-600">SACKO</span>
+
+            <h1 className="text-5xl lg:text-6xl font-bold text-gray-900 mb-4">
+              Bakary <span className="text-blue-600">SACKO</span>
             </h1>
-            <p className="text-xl text-secondary-600 mb-6">
+
+            <p className="text-xl text-gray-700 mb-4">
               Master 1 Contrôle de gestion et Audit organisationnel
             </p>
-            
-            <div className="flex flex-wrap gap-4 mb-8">
-              <div className="flex items-center gap-2 text-secondary-600">
-                <MapPin size={18} />
-                <span>Reims, France</span>
+
+            <p className="text-gray-600 mb-6">
+              Rythme : <strong>2 jours en entreprise / 3 jours à l’école</strong>
+            </p>
+
+            <div className="space-y-4 mb-8">
+              <div className="flex items-center space-x-3 text-gray-700">
+                <MapPin size={20} />
+                <span>Reims,  Île-de-France </span>
               </div>
-              <div className="flex items-center gap-2 text-secondary-600">
-                <Phone size={18} />
+              <div className="flex items-center space-x-3 text-gray-700">
+                <Phone size={20} />
                 <span>07-69-42-46-48</span>
               </div>
-              <div className="flex items-center gap-2 text-secondary-600">
-                <Mail size={18} />
+              <div className="flex items-center space-x-3 text-gray-700">
+                <Mail size={20} />
                 <span>sackobaka604@gmail.com</span>
               </div>
-              <a 
-                href="https://www.linkedin.com/in/bakary-sacko" 
-                target="_blank" 
-                rel="noopener noreferrer"
-                className="flex items-center gap-2 text-primary-600 hover:text-primary-700 transition-colors"
-              >
-                <Linkedin size={18} />
-                <span>LinkedIn</span>
-              </a>
             </div>
 
             <div className="flex flex-wrap gap-4">
-              <a
-                href="#contact"
-                className="px-6 py-3 bg-primary-600 text-white rounded-lg hover:bg-primary-700 transition-colors font-medium"
+              <motion.button
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+                onClick={handleDownloadCV}
+                className="bg-gradient-to-r from-blue-600 to-purple-600 text-white px-6 py-3 rounded-lg font-semibold flex items-center space-x-2"
               >
-                Me contacter
-              </a>
-              <a
-                href="#experience"
-                className="px-6 py-3 border-2 border-primary-600 text-primary-600 rounded-lg hover:bg-primary-50 transition-colors font-medium"
-              >
-                Voir mes expériences
+                <Download size={20} />
+                <span>Télécharger mon CV</span>
+              </motion.button>
+
+              <a href="#contact">
+                <motion.button
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
+                  className="border-2 border-blue-600 text-blue-600 px-6 py-3 rounded-lg font-semibold"
+                >
+                  Me contacter
+                </motion.button>
               </a>
             </div>
           </motion.div>
 
+          {/* Photo & glow */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="hidden lg:block"
+            initial={{ opacity: 0, x: 50 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.8, delay: 0.2 }}
+            className="relative flex justify-center items-center"
           >
-            <div className="relative">
-              <div className="absolute inset-0 bg-primary-600 rounded-full blur-3xl opacity-20"></div>
-              <div className="relative bg-white p-8 rounded-2xl shadow-2xl">
-                <h3 className="text-2xl font-bold text-secondary-900 mb-4">Disponible dès le</h3>
-                <div className="flex items-center gap-3 text-primary-600 text-3xl font-bold mb-6">
-                  <Calendar size={32} />
-                  <span>23 mars 2026</span>
-                </div>
-                <div className="space-y-4">
-                  <div className="flex items-center gap-3">
-                    <div className="w-2 h-2 bg-primary-500 rounded-full"></div>
-                    <span className="text-secondary-700">6 mois de stage</span>
-                  </div>
-                  <div className="flex items-center gap-3">
-                    <div className="w-2 h-2 bg-primary-500 rounded-full"></div>
-                    <span className="text-secondary-700">Analyste des risques budgétaires</span>
-                  </div>
-                </div>
-              </div>
+            {/* Glow derrière la photo */}
+            <div className="absolute w-72 h-72 bg-gradient-to-tr from-blue-400 to-purple-500 rounded-full blur-3xl opacity-40 z-0"></div>
+
+            {/* Photo */}
+            <div className="relative w-64 h-64 rounded-full overflow-hidden z-10 shadow-2xl border-4 border-white">
+              <Image
+                src="/image0.jpeg"
+                alt="Bakary Sacko"
+                fill
+                className="object-cover object-center"
+                priority
+              />
             </div>
           </motion.div>
         </div>
 
+        {/* Flèche scroll */}
         <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 1 }}
+          animate={{ y: [0, 10, 0] }}
+          transition={{ repeat: Infinity, duration: 2 }}
           className="absolute bottom-8 left-1/2 transform -translate-x-1/2"
         >
-          <a href="#about" className="flex flex-col items-center text-secondary-400 hover:text-primary-600 transition-colors">
+          <a href="#about" className="flex flex-col items-center text-gray-400 hover:text-blue-600 transition-colors">
             <span className="text-sm mb-2">Découvrir</span>
-            <ArrowDown size={20} />
+            <ChevronDown size={24} />
           </a>
         </motion.div>
       </div>
     </section>
-  )
-}
+  );
+};
+
+export default Hero;

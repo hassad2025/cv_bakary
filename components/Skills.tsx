@@ -1,7 +1,7 @@
-'use client'
+'use client';
 
-import { motion } from 'framer-motion'
-import { BarChart3, Shield, Code, Users, TrendingUp, FileCheck } from 'lucide-react'
+import { motion } from 'framer-motion';
+import { BarChart3, Shield, Code, Users } from 'lucide-react';
 
 export default function Skills() {
   const skills = {
@@ -15,7 +15,8 @@ export default function Skills() {
         "Reporting",
         "KPI",
         "Tableaux croisés dynamiques"
-      ]
+      ],
+      color: "bg-blue-100 text-blue-800"  // pastel bleu doux
     },
     risques: {
       icon: <Shield className="w-6 h-6" />,
@@ -25,7 +26,8 @@ export default function Skills() {
         "Conformité financière",
         "Gestion de projets réglementaires",
         "Modélisation de processus"
-      ]
+      ],
+      color: "bg-green-100 text-green-800" // pastel vert doux
     },
     outils: {
       icon: <Code className="w-6 h-6" />,
@@ -36,7 +38,8 @@ export default function Skills() {
         "PowerPoint",
         "SAP GRC",
         "Ciel"
-      ]
+      ],
+      color: "bg-purple-100 text-purple-800" // pastel violet doux
     },
     soft: {
       icon: <Users className="w-6 h-6" />,
@@ -46,48 +49,49 @@ export default function Skills() {
         "Adaptation rapide",
         "Rigueur",
         "Sens du service"
-      ]
+      ],
+      color: "bg-pink-100 text-pink-800" // pastel rose doux
     }
-  }
+  };
 
   return (
-    <section id="skills" className="py-20 bg-secondary-50">
+    <section id="skills" className="py-20 bg-white">
       <div className="container mx-auto px-4 lg:px-8">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
+          transition={{ duration: 0.8 }}
           viewport={{ once: true }}
         >
-          <h2 className="section-title">Compétences</h2>
-          
-          <div className="grid md:grid-cols-2 gap-6">
+          <h2 className="section-title mb-12">Compétences</h2>
+
+          <div className="grid md:grid-cols-2 gap-8">
             {Object.values(skills).map((category, index) => (
               <motion.div
                 key={index}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
+                initial={{ opacity: 0, y: 20, scale: 0.95 }}
+                whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                whileHover={{ scale: 1.03, y: -3, boxShadow: "0 8px 16px rgba(0,0,0,0.1)" }}
                 transition={{ duration: 0.5, delay: index * 0.1 }}
                 viewport={{ once: true }}
-                className="card"
+                className={`rounded-xl p-6 cursor-pointer ${category.color}`}
               >
                 <div className="flex items-center gap-3 mb-4">
-                  <div className="text-primary-600">
+                  <div className="p-3 bg-white/30 rounded-lg">
                     {category.icon}
                   </div>
-                  <h3 className="text-xl font-semibold text-secondary-900">
-                    {category.title}
-                  </h3>
+                  <h3 className="text-xl font-semibold">{category.title}</h3>
                 </div>
-                
+
                 <div className="flex flex-wrap gap-2">
                   {category.items.map((item, i) => (
-                    <span
+                    <motion.span
                       key={i}
-                      className="bg-secondary-100 text-secondary-700 px-3 py-1 rounded-full text-sm hover:bg-primary-100 hover:text-primary-700 transition-colors"
+                      whileHover={{ scale: 1.05 }}
+                      className="bg-white/40 text-gray-800 px-3 py-1 rounded-full text-sm cursor-default transition-all"
                     >
                       {item}
-                    </span>
+                    </motion.span>
                   ))}
                 </div>
               </motion.div>
@@ -96,5 +100,5 @@ export default function Skills() {
         </motion.div>
       </div>
     </section>
-  )
+  );
 }
