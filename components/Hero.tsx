@@ -7,7 +7,7 @@ import Image from 'next/image';
 const Hero = () => {
   const handleDownloadCV = () => {
     const link = document.createElement('a');
-    link.href = '/CV_Bakary SACKO_Stage analyste des risques budgétaires_.pdf';
+    link.href = '/CV_2026-02-20_SACKO _Bakary.pdf';
     link.download = 'CV_Bakary_Sacko.pdf';
     link.click();
   };
@@ -27,7 +27,7 @@ const Hero = () => {
             transition={{ duration: 0.8 }}
           >
             <div className="mb-2 text-blue-600 font-semibold">
-              Recherche d’alternance – Analyste des risques budgétaires | Septembre 2026
+              Recherche d’alternance – En contrôle de gestion | Septembre 2026
             </div>
 
             <h1 className="text-5xl lg:text-6xl font-bold text-gray-900 mb-4">
@@ -45,7 +45,7 @@ const Hero = () => {
             <div className="space-y-4 mb-8">
               <div className="flex items-center space-x-3 text-gray-700">
                 <MapPin size={20} />
-                <span>Reims,  Île-de-France </span>
+                <span>Mobile géographiquement </span>
               </div>
               <div className="flex items-center space-x-3 text-gray-700">
                 <Phone size={20} />

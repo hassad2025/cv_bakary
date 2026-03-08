@@ -7,7 +7,7 @@ export default function Footer() {
             © 2026 Bakary SACKO - Tous droits réservés
           </p>
           <p className="text-secondary-400 text-sm">
-           Alternance – Analyste des risques budgétaires | Septembre 2026
+           Alternance – En contrôle de gestion | Septembre 2026
 
           </p>
         </div>

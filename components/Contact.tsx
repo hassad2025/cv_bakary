@@ -64,7 +64,7 @@ const Contact = () => {
               </div>
               <div>
                 <p className="text-gray-400 text-sm">Localisation</p>
-                <p className="text-white font-semibold text-lg">Reims,  Île-de-France </p>
+                <p className="text-white font-semibold text-lg">Mobile géographiquement </p>
               </div>
             </div>
 
@@ -76,7 +76,7 @@ const Contact = () => {
                 <motion.a
                   whileHover={{ scale: 1.1 }}
                   whileTap={{ scale: 0.95 }}
-                  href="https://www.linkedin.com/in/bakary-sacko"
+                  href="https://www.linkedin.com/in/bakary-sacko-/"
                   target="_blank"
                   className="w-12 h-12 bg-white/10 hover:bg-white/20 rounded-xl flex items-center justify-center transition"
                 >
